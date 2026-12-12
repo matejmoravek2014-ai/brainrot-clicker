@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click a Brainrot – Brainrot Clicker hra online</title>
+<meta name="description" content="Zahraj si Click a Brainrot! Klikáním vydělávej mince, kupuj známé brainroty jako Tung Tung Tung Sahur a Ballerina Cappuccina a buduj svou sbírku.">
+<meta name="keywords" content="click a brainrot, brainrot clicker, brainrot hra, brainrot game, Tung Tung Tung Sahur, Ballerina Cappuccina">
+<meta property="og:title" content="Click a Brainrot – Brainrot Clicker">
+<meta property="og:description" content="Klikací brainrot hra. Sbírej mince, kupuj brainroty a vydělávej automaticky!">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<style>
+:root{--bg:#10101b;--panel:#1b1b2b;--pink:#ff65ad;--cyan:#62eee1;--gold:#ffd36b;--muted:#a9abc2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#352348,#11111b 65%);color:#fff;font-family:Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:23px 12px 12px}h1{font-size:clamp(30px,5vw,48px);margin:0;text-shadow:0 0 22px #ff65ad88;letter-spacing:1px}header p{color:var(--muted);margin:8px 0}
+.layout{max-width:1000px;margin:auto;padding:14px;display:grid;grid-template-columns:1fr;gap:14px}
+.panel{background:#1b1b2bf2;border:1px solid #ffffff18;border-radius:20px;padding:17px;box-shadow:0 14px 35px #0005}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat{background:#ffffff0b;border-radius:13px;padding:12px;text-align:center}.stat small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}.stat b{font-size:22px}
+.game{display:grid;grid-template-columns:1fr 250px;gap:14px}.arena{min-height:390px;border-radius:17px;background:radial-gradient(circle at 50% 42%,#56335e,#27213b 55%,#1b1b2b);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.arena:before,.arena:after{content:"✦";position:absolute;color:#ffffff22;font-size:35px}.arena:before{top:15%;left:13%}.arena:after{bottom:15%;right:14%}
+#hero{font-size:clamp(120px,20vw,190px);background:none;border:0;cursor:pointer;line-height:1.2;z-index:1;filter:drop-shadow(0 13px 15px #0008);user-select:none;transition:transform .08s}#hero:active{transform:scale(.88) rotate(-5deg)}
+#heroName{font-weight:900;font-size:25px;margin-top:8px}#heroHint{font-size:13px;color:#ddd;margin-top:6px}
+.side{display:flex;flex-direction:column;gap:10px}.sidebox{background:#ffffff09;border:1px solid #ffffff12;border-radius:15px;padding:14px}.sidebox h3{margin:0 0 8px}.sidebox p{color:var(--muted);font-size:13px;margin:0;line-height:1.5}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:900;cursor:pointer;background:linear-gradient(135deg,var(--cyan),#a6ffd4);color:#151522;transition:.15s}button:hover{filter:brightness(1.1);transform:translateY(-2px)}button:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.shopToggle{width:100%;font-size:17px;background:linear-gradient(135deg,var(--pink),#ffb36b);margin-bottom:13px}
+#shop{display:none}#shop.open{display:block}.shopHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.shopHead h2{margin:0}.shopGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:#ffffff0a;border:1px solid #ffffff16;border-radius:15px;padding:13px;display:flex;align-items:center;gap:12px;min-width:0}.char{font-size:42px;width:55px;text-align:center}.details{flex:1;min-width:0}.details b{display:block;font-size:15px}.details small{display:block;color:var(--muted);font-size:12px;margin:4px 0 8px}.details button{padding:9px 11px;font-size:12px;background:linear-gradient(135deg,var(--gold),#ff9b67)}
+.owned{font-size:12px;color:var(--cyan);font-weight:bold}.bottom{text-align:center;color:#777b94;font-size:11px;padding:15px}.float{position:absolute;color:var(--gold);font-size:24px;font-weight:900;pointer-events:none;animation:rise .8s forwards;z-index:5;text-shadow:0 2px 8px #000}@keyframes rise{to{transform:translateY(-85px);opacity:0}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#303047;padding:12px 18px;border-radius:12px;opacity:0;transition:.2s;pointer-events:none;box-shadow:0 8px 24px #0008}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){.game{grid-template-columns:1fr}.arena{min-height:330px}.shopGrid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.side{grid-template-columns:1fr}.stats b{font-size:18px}}
+</style></head>
+<body>
+<header><h1>🧠 CLICK A BRAINROT – BRAINROT CLICKER</h1><p>Klikej na svůj brainrot, vydělávej mince a kupuj další brainroty!</p></header>
+<div class="layout">
+<section class="panel">
+ <div class="stats">
+  <div class="stat"><small>Brainrot mince</small><b id="coins">0</b></div>
+  <div class="stat"><small>Za kliknutí</small><b id="clickPower">1</b></div>
+  <div class="stat"><small>Výdělek / sekundu</small><b id="income">0</b></div>
+ </div>
+ <button class="shopToggle" id="shopToggle">🛒 OTEVŘÍT BRAINROT SHOP</button>
+ <section id="shop" class="sidebox">
+  <div class="shopHead"><h2>🛍️ Brainrot Shop</h2><span style="color:var(--muted);font-size:12px">Kupuješ je natrvalo</span></div>
+  <div class="shopGrid" id="shopGrid"></div>
+ </section>
+ <div class="game">
+  <div class="arena" id="arena">
+   <button id="hero" aria-label="Klikni na brainrot">🪵</button>
+   <div id="heroName">Tung Tung Tung Sahur</div>
+   <div id="heroHint">KLIKNI NA MĚ A ZÍSKEJ MINCE!</div>
+  </div>
+  <div class="side">
+   <div class="sidebox"><h3>🏆 Tvoje sbírka</h3><p id="collection">Zatím nemáš žádné další brainroty. Nakup je v shopu!</p></div>
+   <div class="sidebox"><h3>⚡ Jak to funguje?</h3><p>Každý koupený brainrot ti automaticky vydělává mince každou sekundu. Čím dražší brainrot, tím větší výdělek!</p></div>
+   <div class="sidebox"><h3>💾 Postup</h3><p>Hra se automaticky ukládá v tomto prohlížeči.</p><button id="reset" style="margin-top:10px;background:#ffffff18;color:white">Restart hry</button></div>
+  </div>
+ </div>
+</section>
+</div><div class="bottom">CLICK A BRAINROT • BRAINROT CLICKER • Hraj a rozšiřuj svoji brainrot sbírku</div><div class="toast" id="toast"></div>
+<script>
+const brainrots=[
+ {name:"Tung Tung Tung Sahur",emoji:"🪵",price:30,rate:1},
+ {name:"Ballerina Cappuccina",emoji:"🩰",price:120,rate:5},
+ {name:"Tralalero Tralala",emoji:"🦈",price:500,rate:18},
+ {name:"Bombardiro Crocodilo",emoji:"🐊",price:1800,rate:65},
+ {name:"Cappuccino Assassino",emoji:"🥷",price:6500,rate:220},
+ {name:"Brr Brr Patapim",emoji:"🌳",price:22000,rate:750},
+ {name:"Chimpanzini Bananini",emoji:"🍌",price:85000,rate:2800},
+ {name:"Lirili Larila",emoji:"🐘",price:300000,rate:9500},
+ {name:"Bombombini Gusini",emoji:"🪿",price:1200000,rate:38000}
+];
+let data={coins:0,click:1,owned:Array(brainrots.length).fill(0)};
+const $=id=>document.getElementById(id);
+function fmt(n){if(n<1000)return Math.floor(n).toLocaleString("cs-CZ");let u=["K","M","B","T"];let i=-1;while(n>=1000&&i<u.length-1){n/=1000;i++}return n.toFixed(1)+u[i]}
+function totalRate(){return data.owned.reduce((s,n,i)=>s+n*brainrots[i].rate,0)}
+function draw(){
+ $("coins").textContent=fmt(data.coins);$("clickPower").textContent=fmt(data.click);$("income").textContent=fmt(totalRate());
+ $("shopGrid").innerHTML=brainrots.map((b,i)=>`<div class="card"><div class="char">${b.emoji}</div><div class="details"><b>${b.name}</b><small>+${fmt(b.rate)} mincí / sekundu<br>Cena: ${fmt(b.price)} 🪙</small><div class="owned">Vlastníš: ${data.owned[i]}</div><button data-buy="${i}" ${data.coins<b.price?"disabled":""}>KOUPIT</button></div></div>`).join("");
+ document.querySelectorAll("[data-buy]").forEach(btn=>btn.onclick=()=>buy(+btn.dataset.buy));
+ let list=brainrots.map((b,i)=>data.owned[i]?`${b.emoji} ${b.name} ×${data.owned[i]}`:null).filter(Boolean);
+ $("collection").textContent=list.length?list.join("  •  "):"Zatím nemáš žádné další brainroty. Nakup je v shopu!";
+}
+function buy(i){let b=brainrots[i];if(data.coins<b.price)return;data.coins-=b.price;data.owned[i]++;toast("Nový brainrot: "+b.name+"! +"+b.rate+" mincí/s");draw();save()}
+function clickBrain(e){data.coins+=data.click;let r=$("arena").getBoundingClientRect(),el=document.createElement("span");el.className="float";el.textContent="+"+fmt(data.click);el.style.left=(e.clientX-r.left)+"px";el.style.top=(e.clientY-r.top)+"px";$("arena").appendChild(el);setTimeout(()=>el.remove(),800);$("hero").animate([{transform:"scale(1)"},{transform:"scale(1.13) rotate(5deg)"},{transform:"scale(1)"}],{duration:170});draw()}
+function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1800)}
+$("hero").onclick=clickBrain;
+$("shopToggle").onclick=()=>{let open=$("shop").classList.toggle("open");$("shopToggle").textContent=open?"✖ ZAVŘÍT SHOP":"🛒 OTEVŘÍT BRAINROT SHOP";if(open)$("shop").scrollIntoView({behavior:"smooth",block:"nearest"})};
+function save(){localStorage.setItem("brainrotClickerSave",JSON.stringify(data))}
+$("reset").onclick=()=>{if(confirm("Opravdu chceš smazat celý postup?")){data={coins:0,click:1,owned:Array(brainrots.length).fill(0)};save();draw();toast("Hra restartována")}};
+try{let old=JSON.parse(localStorage.getItem("brainrotClickerSave"));if(old&&Array.isArray(old.owned)&&old.owned.length===brainrots.length)data=old}catch{}
+setInterval(()=>{data.coins+=totalRate()/10;draw()},100);setInterval(save,5000);draw();
+</script></body></html>
